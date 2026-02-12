@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🏢 Cerebratech - Evolving AI Team</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Courier New', monospace; background: #1a1a2e; color: #eee; padding: 20px; }
+    
+    .header { text-align: center; margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; }
+    h1 { font-size: 2em; margin-bottom: 5px; }
+    
+    .agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    
+    .agent-card { background: #16213e; border: 3px solid #0f3460; border-radius: 15px; padding: 25px; transition: all 0.3s; }
+    .agent-card.working { border-color: #4CAF50; box-shadow: 0 0 30px rgba(76, 175, 80, 0.3); animation: pulse 2s infinite; }
+    
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 30px rgba(76, 175, 80, 0.3); } 50% { box-shadow: 0 0 40px rgba(76, 175, 80, 0.6); } }
+    
+    .agent-header { display: flex; align-items: center; margin-bottom: 20px; }
+    .agent-avatar { font-size: 3.5em; margin-right: 15px; }
+    .agent-info { flex: 1; }
+    .agent-name { font-size: 1.5em; font-weight: bold; }
+    .agent-status { display: inline-block; padding: 5px 12px; border-radius: 12px; font-size: 0.85em; margin-top: 5px; background: #555; }
+    .agent-status.working { background: #4CAF50; animation: blink 1s infinite; }
+    
+    @keyframes blink { 50% { opacity: 0.6; } }
+    
+    .level-section { background: #0f1419; padding: 15px; border-radius: 10px; margin: 15px 0; }
+    .level-bar { background: #1a1f2e; height: 30px; border-radius: 15px; overflow: hidden; position: relative; margin-top: 10px; }
+    .level-fill { background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; transition: width 1s; }
+    .level-text { font-size: 1.3em; font-weight: bold; color: #667eea; }
+    
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+    .stat-item { background: #0f1419; padding: 12px; border-radius: 8px; text-align: center; }
+    .stat-value { font-size: 1.8em; font-weight: bold; color: #667eea; }
+    .stat-label { font-size: 0.85em; color: #888; margin-top: 5px; }
+    
+    .expertise-section { background: #0f1419; padding: 15px; border-radius: 10px; margin: 15px 0; }
+    .expertise-item { margin: 8px 0; }
+    .expertise-label { font-size: 0.9em; margin-bottom: 5px; }
+    .expertise-bar { background: #1a1f2e; height: 20px; border-radius: 10px; overflow: hidden; }
+    .expertise-fill { background: linear-gradient(90deg, #4CAF50, #45a049); height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.75em; font-weight: bold; transition: width 0.5s; }
+    
+    .relationship-section { background: #0f1419; padding: 15px; border-radius: 10px; margin: 15px 0; }
+    .relationship-item { padding: 10px; margin: 8px 0; background: #1a1f2e; border-radius: 8px; border-left: 4px solid #667eea; }
+    .relationship-header { font-weight: bold; margin-bottom: 5px; }
+    .friendship-bar { background: #0f1419; height: 20px; border-radius: 10px; overflow: hidden; margin-top: 5px; }
+    .friendship-fill { background: linear-gradient(90deg, #FF9800, #F57C00); height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.75em; font-weight: bold; transition: width 0.5s; }
+    
+    .projects-section { background: #16213e; border: 2px solid #0f3460; border-radius: 15px; padding: 25px; }
+    .project-item { background: #0f1419; padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 4px solid #667eea; }
+    .project-header { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
+    .progress-bar { background: #1a1f2e; height: 25px; border-radius: 12px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; transition: width 1s; }
+    
+    .update-item { font-size: 0.9em; padding: 8px; margin: 5px 0; background: #1a1f2e; border-radius: 5px; }
+    .timestamp { color: #666; font-size: 0.8em; }
+    
+    .connection-status { position: fixed; top: 20px; right: 20px; padding: 10px 20px; border-radius: 20px; font-weight: bold; z-index: 1000; }
+    .connection-status.connected { background: #4CAF50; color: white; }
+    .connection-status.disconnected { background: #f44336; color: white; }
+    
+    .mood-indicator { display: inline-block; padding: 4px 10px; border-radius: 10px; font-size: 0.85em; margin-left: 10px; background: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="connection-status" id="connectionStatus">🔌 Connecting...</div>
+  
+  <div class="header">
+    <h1>🏢 Cerebratech - Self-Evolving AI Team</h1>
+    <div class="subtitle">Watch agents learn, grow, and collaborate autonomously</div>
+  </div>
+  
+  <div class="agent-grid" id="agentGrid"></div>
+  
+  <div class="projects-section">
+    <h2 style="margin-bottom: 20px;">📊 Active Projects</h2>
+    <div id="projectsContainer"></div>
+  </div>
+
+  <script>
+    let ws = null;
+    const API_BASE = 'http://' + window.location.hostname + ':3000';
+    
+    function connectWebSocket() {
+      ws = new WebSocket('ws://' + window.location.host);
+      
+      ws.onopen = () => {
+        document.getElementById('connectionStatus').textContent = '🟢 Live';
+        document.getElementById('connectionStatus').className = 'connection-status connected';
+      };
+      
+      ws.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+        if (msg.type === 'status_update') {
+          updateDashboard(msg.data);
+        }
+      };
+      
+      ws.onclose = () => {
+        document.getElementById('connectionStatus').textContent = '🔴 Offline';
+        document.getElementById('connectionStatus').className = 'connection-status disconnected';
+        setTimeout(connectWebSocket, 3000);
+      };
+    }
+    
+    function updateDashboard(status) {
+      updateAgents(status.agents);
+      updateProjects(status.projects);
+    }
+    
+    function updateAgents(agents) {
+      const grid = document.getElementById('agentGrid');
+      grid.innerHTML = '';
+      
+      agents.forEach(agent => {
+        const card = document.createElement('div');
+        card.className = 'agent-card' + (agent.status === 'working' ? ' working' : '');
+        
+        // Calculate XP progress to next level
+        const currentLevelXP = (agent.level - 1) * 100;
+        const nextLevelXP = agent.level * 100;
+        const progressInLevel = agent.experience - currentLevelXP;
+        const progressPercent = (progressInLevel / 100) * 100;
+        
+        // Build expertise HTML
+        let expertiseHtml = '';
+        if (Object.keys(agent.expertise).length > 0) {
+          expertiseHtml = '<div class="expertise-section"><strong>🎯 Expertise:</strong>';
+          for (const [skill, level] of Object.entries(agent.expertise)) {
+            const skillPercent = Math.min(100, (level / 10) * 100);
+            expertiseHtml += '<div class="expertise-item">';
+            expertiseHtml += '<div class="expertise-label">' + skill + ': ' + level.toFixed(1) + '</div>';
+            expertiseHtml += '<div class="expertise-bar"><div class="expertise-fill" style="width:' + skillPercent + '%">' + level.toFixed(1) + '</div></div>';
+            expertiseHtml += '</div>';
+          }
+          expertiseHtml += '</div>';
+        }
+        
+        // Build relationships HTML
+        let relationshipsHtml = '';
+        if (agent.relationships && agent.relationships.length > 0) {
+          relationshipsHtml = '<div class="relationship-section"><strong>💙 Relationships:</strong>';
+          agent.relationships.forEach(rel => {
+            relationshipsHtml += '<div class="relationship-item">';
+            relationshipsHtml += '<div class="relationship-header">with ' + rel.with + '</div>';
+            relationshipsHtml += '<div style="font-size:0.85em;color:#888;margin:5px 0;">Trust: ' + rel.trust + '% • Interactions: ' + rel.interactions + '</div>';
+            relationshipsHtml += '<div class="friendship-bar"><div class="friendship-fill" style="width:' + rel.friendship + '%">' + rel.friendship + '% Friendship</div></div>';
+            relationshipsHtml += '</div>';
+          });
+          relationshipsHtml += '</div>';
+        }
+        
+        card.innerHTML = `
+          <div class="agent-header">
+            <div class="agent-avatar">${agent.avatar}</div>
+            <div class="agent-info">
+              <div class="agent-name">${agent.name}</div>
+              <div>
+                <span class="agent-status ${agent.status}">${agent.status}</span>
+                <span class="mood-indicator">${agent.mood}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="level-section">
+            <div class="level-text">⭐ Level ${agent.level} | ${agent.experience} XP</div>
+            <div class="level-bar">
+              <div class="level-fill" style="width:${progressPercent}%">
+                ${Math.round(progressInLevel)} / 100 XP to Level ${agent.level + 1}
+              </div>
+            </div>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">${agent.stats.tasksCompleted}</div>
+              <div class="stat-label">Tasks Completed</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${agent.stats.meetingsAttended}</div>
+              <div class="stat-label">Meetings</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${agent.stats.conversationsHad}</div>
+              <div class="stat-label">Conversations</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${agent.stats.collaborations}</div>
+              <div class="stat-label">Collaborations</div>
+            </div>
+          </div>
+          
+          ${expertiseHtml}
+          ${relationshipsHtml}
+        `;
+        
+        grid.appendChild(card);
+      });
+    }
+    
+    function updateProjects(projects) {
+      const container = document.getElementById('projectsContainer');
+      
+      if (!projects || projects.length === 0) {
+        container.innerHTML = '<div style="color: #666; padding: 40px; text-align: center;">No active projects yet</div>';
+        return;
+      }
+      
+      container.innerHTML = '';
+      
+      projects.forEach(project => {
+        const item = document.createElement('div');
+        item.className = 'project-item';
+        
+        const agentsHtml = project.assignedAgents.map(a => 
+          a.avatar + ' ' + a.name
+        ).join(', ');
+        
+        const updatesHtml = project.updates.map(update => 
+          '<div class="update-item">' + update.message + '</div>'
+        ).join('');
+        
+        const statusColor = project.status === 'completed' ? '#4CAF50' : 
+                           project.status === 'in-progress' ? '#667eea' : '#888';
+        
+        item.innerHTML = `
+          <div class="project-header">${project.description}</div>
+          <div style="font-size:0.9em;color:#888;margin:10px 0;">
+            <strong>Status:</strong> <span style="color:${statusColor}">${project.status}</span> | 
+            <strong>Agents:</strong> ${agentsHtml}
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${project.progress}%">
+              ${project.progress}% Complete
+            </div>
+          </div>
+          <div style="margin-top:15px;">
+            <strong>Recent Updates:</strong>
+            ${updatesHtml}
+          </div>
+        `;
+        
+        container.appendChild(item);
+      });
+    }
+    
+    function formatTime(timestamp) {
+      const date = new Date(timestamp);
+      return date.toLocaleTimeString();
+    }
+    
+    // Initial load
+    fetch(API_BASE + '/status')
+      .then(r => r.json())
+      .then(updateDashboard)
+      .catch(console.error);
+    
+    // Poll every 2 seconds for updates
+    setInterval(() => {
+      fetch(API_BASE + '/status')
+        .then(r => r.json())
+        .then(updateDashboard)
+        .catch(console.error);
+    }, 2000);
+    
+    connectWebSocket();
+  </script>
+</body>
+</html>

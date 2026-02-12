@@ -1,0 +1,38 @@
+{
+  "name": "cerebratech-autonomous-agents",
+  "version": "1.0.0",
+  "description": "Self-evolving autonomous AI agents that develop personalities and take real-world actions",
+  "main": "orchestrator-integrated.js",
+  "scripts": {
+    "start": "node orchestrator-integrated.js",
+    "dashboard": "node dashboard-server.js",
+    "dev": "npm run start & npm run dashboard"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "autonomous",
+    "multi-agent",
+    "self-evolving",
+    "personality",
+    "machine-learning",
+    "rpg",
+    "gamification"
+  ],
+  "author": "Dr. Kavner <drkavner@cerebratech.ai>",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "optionalDependencies": {
+    "bird": "CLI for Twitter integration",
+    "ollama": "Local LLM server"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drkavner/cerebratech-autonomous-agents.git"
+  }
+}
